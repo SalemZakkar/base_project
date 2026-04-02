@@ -1,5 +1,4 @@
 import 'package:core_package/core_package.dart';
-import 'package:injectable/injectable.dart';
 
 abstract class Configuration {
   String get name;

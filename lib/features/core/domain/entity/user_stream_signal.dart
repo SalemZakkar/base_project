@@ -1,4 +1,4 @@
-import 'package:base_project/user/domain/user.dart';
+import '../../../user/domain/user.dart';
 
 class UserStreamSignal {
   User? user;

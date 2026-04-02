@@ -1,8 +1,7 @@
-import 'package:base_project/core/entity/user_stream_signal.dart';
-import 'package:base_project/user/domain/user.dart';
-import 'package:hydrated_bloc/hydrated_bloc.dart';
-import 'package:injectable/injectable.dart';
+import 'package:base_project/features/user/domain/user.dart';
+import 'package:core_package/core_package.dart';
 
+import '../../../core/domain/entity/user_stream_signal.dart';
 import 'auth_state.dart';
 
 class AuthState {

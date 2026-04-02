@@ -1,6 +1,7 @@
-import 'package:core_package/core_package.dart';
+import 'package:base_project/routes/routes.dart';
 import 'package:core_package/generated/core_translation/core_translations.dart';
 import 'package:flutter/material.dart';
+import 'features/core/presentation/page/home_page.dart';
 import 'generated/translation/translations.dart';
 
 class App extends StatefulWidget {
@@ -14,6 +15,7 @@ class _AppState extends State<App> {
   @override
   void initState() {
     super.initState();
+    AppRoutes.init(HomePage.path);
     // ScreenLoader.setDialogProvider(MainScreenLoaderDialogProvider());
     // WidgetsBinding.instance.addPostFrameCallback((e) {
     //   getIt<AuthCubit>().init();
@@ -36,7 +38,7 @@ class _AppState extends State<App> {
       // theme: context.theme,
       locale: Locale('ar'),
       debugShowCheckedModeBanner: false,
-      routerConfig: goRouterConfig,
+      routerConfig: AppRoutes.goRouterConfig,
       builder: (context, child) {
         return Builder(
           builder: (context) {
@@ -66,35 +68,3 @@ class _AppState extends State<App> {
     );
   }
 }
-
-// final _rootNavigatorKey = GlobalKey<NavigatorState>();
-//
-// final GoRouter goRouterConfig = GoRouter(
-//   observers: [ObserverUtils.routeObserver],
-//   initialLocation: SplashPage.path,
-//   navigatorKey: _rootNavigatorKey,
-//   routes: _getRoutes(Routes.I.routes),
-// );
-//
-// List<RouteBase> _getRoutes(List<RouteInfo>? routes) => (routes ?? []).map((
-//   subRoute,
-// ) {
-//   if (subRoute.type == RouteType.shell) {
-//     return ShellRoute(
-//       builder: (context, state, child) =>
-//           subRoute.builder(context, state, child),
-//       routes: _getRoutes(subRoute.routes),
-//     );
-//   }
-//   return GoRoute(
-//     parentNavigatorKey: subRoute.useRootNavigator ? _rootNavigatorKey : null,
-//     path: subRoute.path!,
-//     name: subRoute.name ?? subRoute.path,
-//     builder: (context, state) => subRoute.builder(context, state, null),
-//     routes: _getRoutes(subRoute.routes),
-//     pageBuilder: tabRoutes.contains(subRoute.path)
-//         ? (context, state) =>
-//               NoTransitionPage(child: subRoute.builder(context, state, null))
-//         : null,
-//   );
-// }).toList();
